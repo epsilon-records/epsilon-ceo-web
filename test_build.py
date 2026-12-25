@@ -92,8 +92,7 @@ class SiteTest(unittest.TestCase):
         words = Reader((self.make() / "index.html").read_text()).words
         for text in (
             "Run your company with a team of AI agents, and stay in charge.",
-            "Free for life for our first 100 beta testers. We set it up with you. "
-            "You use and pay for your own AI accounts.",
+            "Free for life for our first 100 beta testers. You use and pay for your own AI accounts.",
             "Early version, set up with you, on Apple-chip Macs. "
             "First installs from the week of 18 January.",
             "for as long as we offer the product, for up to 40 agents", "We choose who joins.",
@@ -102,6 +101,7 @@ class SiteTest(unittest.TestCase):
             "Up to 5 active agents", "$149", "$399", "Over 40 active agents", "Talk to us",
         ):
             self.assertIn(text, words)
+        self.assertNotIn("We set it up with you", words)
 
     def test_limits(self):
         for env in ({}, ON, ENDPOINT):
