@@ -192,7 +192,7 @@ def headers(settings):
         target = f"{parts.scheme}://{parts.netloc}"
     robots = "" if settings["launch"] else "  X-Robots-Tag: noindex\n"
     return f"""/*
-{robots}  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action {target}; frame-ancestors 'none'
+{robots}  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action {target}; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
