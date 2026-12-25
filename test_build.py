@@ -35,12 +35,13 @@ class SiteTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         site = Path(temp.name) / "dist"
-        build(site, {"SITE_LAUNCH": "0", "SITE_FORM": "0", "SITE_FORM_ENDPOINT": "", **env})
+        build(site, {"SITE_LAUNCH": "0", "SITE_FORM": "0", "SITE_FORM_ENDPOINT": "",
+                     "SITE_TERMS_URL": "", "SITE_PRIVACY_URL": "", **env})
         return site
 
     def test_defaults_are_off(self):
         self.assertEqual(json.loads((ROOT / "settings.json").read_text()),
-                         {"launch": False, "form": False, "form_endpoint": ""})
+                         {"launch": False, "form": False, "form_endpoint": "", "terms_url": "", "privacy_url": ""})
 
     def test_one_setting_removes_noindex(self):
         preview, live = self.make(), self.make(SITE_LAUNCH="1")
@@ -72,9 +73,20 @@ class SiteTest(unittest.TestCase):
 
     def test_bad_settings_fail(self):
         for env in ({"SITE_LAUNCH": "1", **ON}, {"SITE_LAUNCH": "yes"},
-                    {"SITE_FORM_ENDPOINT": "http://forms.example"}):
+                    {"SITE_FORM_ENDPOINT": "http://forms.example"},
+                    {"SITE_TERMS_URL": "/terms/"}, {"SITE_PRIVACY_URL": "javascript:x"}):
             with self.assertRaises(ValueError):
                 self.make(**env)
+
+    def test_document_links(self):
+        for file in self.make().rglob("*.html"):
+            self.assertNotRegex(file.read_text(), "Beta terms|Privacy notice")
+        terms = "https://epsilon.example/terms"
+        site = self.make(SITE_TERMS_URL=terms)
+        for name, count in (("index.html", 2), ("story/index.html", 1), ("404.html", 1)):
+            text = (site / name).read_text()
+            self.assertEqual(text.count(f'href="{terms}">Beta terms</a>'), count)
+            self.assertNotIn("Privacy notice", text)
 
     def test_approved_wording(self):
         words = Reader((self.make() / "index.html").read_text()).words
@@ -84,6 +96,7 @@ class SiteTest(unittest.TestCase):
             "You use and pay for your own AI accounts.",
             "Early version, set up with you, on Apple-chip Macs. "
             "First installs from the week of 18 January.",
+            "for as long as we offer the product, for up to 40 agents", "We choose who joins.",
             "Apply to be a beta tester", "Planned prices after the beta",
             "Powered by EpsilonKit", "Made by Epsilon",
             "Up to 5 active agents", "$149", "$399", "Over 40 active agents", "Talk to us",

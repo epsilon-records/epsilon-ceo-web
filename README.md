@@ -16,7 +16,7 @@ another. The build fails if an old sentence is not found exactly once.
 ## Settings
 
 `settings.json` has every switch. `SITE_LAUNCH`, `SITE_FORM` (`0` or `1`) and
-`SITE_FORM_ENDPOINT` override it for one build.
+`SITE_FORM_ENDPOINT`, `SITE_TERMS_URL` and `SITE_PRIVACY_URL` override it for one build.
 
 - `launch`: `false` sends noindex on every page. `true` removes it and adds the sitemap to
   `robots.txt`. The 404 page always keeps noindex.
@@ -25,6 +25,9 @@ another. The build fails if an old sentence is not found exactly once.
   for keeping them.
 - `form_endpoint`: the approved https address for requests. Without it the form can't be sent,
   and a launch build with the form on fails.
+- `terms_url` and `privacy_url`: the addresses of the approved beta terms and privacy notice.
+  Empty ships no link. Each one adds its link near the offer and in every footer. A path on this
+  site must exist, or the build fails.
 
 ## Build and test
 

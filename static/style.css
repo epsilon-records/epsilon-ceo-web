@@ -60,6 +60,10 @@ a:hover{background:var(--accent);color:var(--on-accent)}
 .ask{display:grid;gap:var(--space-4);align-content:center;justify-items:start}
 .ask .button{font-size:var(--step-1)}
 
+.details{list-style:none;padding:var(--space-5) 0 0;border-top:var(--border-width) solid var(--line);display:grid;gap:var(--space-5)}
+.details h3{font-size:var(--step-1);margin-bottom:var(--space-2)}
+.documents{display:flex;flex-wrap:wrap;gap:0 var(--space-5)}
+
 .prices,.request{padding-top:var(--space-8)}
 .prices h2,.request h2{margin-bottom:var(--space-3)}
 .prices ul{list-style:none;padding:0;margin-block:var(--space-5);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--space-4)}
@@ -139,6 +143,7 @@ figure li.hot,.apps .bridge{background:var(--accent);color:var(--on-accent)}
 @media(min-width:960px){
 .hero{grid-template-columns:7fr 5fr;padding-block:var(--space-8)}
 .beta{grid-template-columns:3fr 2fr;gap:var(--space-7);padding:var(--space-6)}
+.details{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}
 .steps{grid-template-columns:repeat(3,1fr)}
 .week{grid-template-columns:repeat(4,1fr)}
 .flow{grid-template-columns:repeat(6,1fr);gap:var(--space-5)}

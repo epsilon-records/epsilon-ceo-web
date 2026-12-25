@@ -1,7 +1,7 @@
 """Build the static site into dist/. Standard library only.
 
-settings.json holds the switches. SITE_LAUNCH, SITE_FORM and SITE_FORM_ENDPOINT
-override them for one build.
+settings.json holds the switches. SITE_LAUNCH, SITE_FORM, SITE_FORM_ENDPOINT,
+SITE_TERMS_URL and SITE_PRIVACY_URL override them for one build.
 """
 from html import escape
 import json
@@ -33,7 +33,20 @@ def load_settings(env):
             raise ValueError("form_endpoint must be a plain https address")
     if settings["launch"] and settings["form"] and not endpoint:
         raise ValueError("the form cannot launch without an approved form_endpoint")
+    for key in ("terms_url", "privacy_url"):
+        url = settings[key] = env.get(f"SITE_{key.upper()}", settings[key])
+        if url and not re.fullmatch(r"(https://[\w.-]+)?/[\w./-]*", url):
+            raise ValueError(f"{key} must be an https address or a path on this site")
+        if url.startswith("/") and not (ROOT / "static" / url.strip("/")).exists():
+            raise ValueError(f"{key} points to a page that does not exist: {url}")
     return settings
+
+
+def documents(content, settings):
+    """Links to the beta terms and privacy notice. Each stays out until its setting has an address."""
+    links = " ".join(f'<a class="text-link" href="{escape(settings[key])}">{escape(words)}</a>'
+                     for key, words in content["documents"].items() if settings[key])
+    return f'<p class="documents">{links}</p>\n' if links else ""
 
 
 PRODUCT_LINE = re.compile(r"^  :root\[data-product='([\w-]+)'\] \{.*\}\n", re.M)
@@ -118,7 +131,7 @@ def page(content, settings, body, *, title, description, canonical, path, kind="
 <footer class="site-foot"><div class="wrap">
 <p>© 2026 Epsilon Records</p>
 <p><a href="mailto:{e(content['email'])}">{e(content['email'])}</a></p>
-<a class="made" href="https://madebyepsilon.com/"><img src="/mark.svg" width="24" height="24" alt="">Made by Epsilon</a>
+{documents(content, settings)}<a class="made" href="https://madebyepsilon.com/"><img src="/mark.svg" width="24" height="24" alt="">Made by Epsilon</a>
 </div></footer>
 </body>
 </html>
@@ -162,6 +175,7 @@ def home(content, settings):
             f'<strong>{e(i["price"])}</strong> {e(i["unit"])}' if "price" in i
             else f'<a href="{e(talk)}">{e(i["contact"])}</a>') + f'</p><p>{e(i["size"])}</p></li>'
         for i in p["plans"])
+    details = "\n".join(f'<li><h3>{e(i["title"])}</h3><p>{e(i["text"])}</p></li>' for i in o["details"])
     return f"""<section class="hero wrap">
 <div class="hero-text">
 <h1>{e(h['headline'])}</h1>
@@ -186,7 +200,10 @@ def home(content, settings):
 <div class="ask">
 <a class="button" href="{e(mail)}">{e(o['button'])}</a>
 <p>{e(o['address'])} {e(content['email'])}.</p>
-</div>
+{documents(content, settings)}</div>
+<ul class="details">
+{details}
+</ul>
 </section>
 {form(content, settings)}<section class="prices" id="prices" aria-labelledby="prices-heading">
 <h2 id="prices-heading">{e(p['heading'])}</h2>

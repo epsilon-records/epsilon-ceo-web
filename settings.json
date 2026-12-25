@@ -1,5 +1,7 @@
 {
   "launch": false,
   "form": false,
-  "form_endpoint": ""
+  "form_endpoint": "",
+  "terms_url": "",
+  "privacy_url": ""
 }

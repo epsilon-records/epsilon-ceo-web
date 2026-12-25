@@ -37,7 +37,21 @@
     "heading": "Join the beta",
     "offer": "Free for life for our first 100 beta testers. We set it up with you. You use and pay for your own AI accounts.",
     "button": "Apply to be a beta tester",
-    "address": "The button opens an email to"
+    "address": "The button opens an email to",
+    "details": [
+      {
+        "title": "What free for life means",
+        "text": "It is free for you for as long as we offer the product, for up to 40 agents. You pay for your own AI accounts."
+      },
+      {
+        "title": "How testers join",
+        "text": "We choose who joins. We set up the first 5 testers with them in the week of 18 January. After that, groups of 10 install it on their own, from about 25 January."
+      },
+      {
+        "title": "What you need",
+        "text": "An Apple-chip Mac. The beta runs on nothing else."
+      }
+    ]
   },
   "prices": {
     "heading": "Planned prices after the beta",
@@ -112,5 +126,9 @@
     "heading": "Nobody was given this page to build.",
     "text": "The address may be mistyped, or the page may have moved.",
     "link": "Go to the home page"
+  },
+  "documents": {
+    "terms_url": "Beta terms",
+    "privacy_url": "Privacy notice"
   }
 }
