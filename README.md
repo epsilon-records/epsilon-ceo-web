@@ -4,6 +4,49 @@ Product site for Epsilon CEO, powered by EpsilonKit.
 
 Work in progress. Nothing here is published yet.
 
+## Change the text
+
+All home page, price, offer and 404 text is in `content/site.json`. The story is the
+published EpsilonKit post in `content/story-original.html`. Its wording changes are the
+`story.changes` list in `content/site.json`: remove one to reject it, add one to approve
+another. The build fails if an old sentence is not found exactly once.
+
+`static/share.png` is a picture of `tools/share.html`. Take it again if the headline changes.
+
+## Settings
+
+`settings.json` has every switch. `SITE_LAUNCH`, `SITE_FORM` (`0` or `1`) and
+`SITE_FORM_ENDPOINT` override it for one build.
+
+- `launch`: `false` sends noindex on every page. `true` removes it and adds the sitemap to
+  `robots.txt`. The 404 page always keeps noindex.
+- `form`: `false` ships no form markup, script or address. Leave it off until there is an
+  approved privacy notice, a decision on where requests go, spam protection and a time limit
+  for keeping them.
+- `form_endpoint`: the approved https address for requests. Without it the form can't be sent,
+  and a launch build with the form on fails.
+
+## Build and test
+
+```sh
+python3 build.py
+python3 -m unittest
+NODE_PATH=/path/to/node_modules CHROME=/path/to/chrome node tools/check.mjs dist
+```
+
+The build and tests need only Python. The browser check needs `playwright-core` and `axe-core`.
+
+## Deploy a draft
+
+```sh
+netlify deploy --no-build --dir dist --site epsilon-ceo --alias preview
+```
+
+## Brand and fonts
+
+`static/tokens.css` is the brand kit's version 1.0.0, unchanged. `tokens.lock.json` holds its
+checksum. Space Grotesk and JetBrains Mono are under the SIL Open Font License, in `static/fonts`.
+
 ## Licence
 
 Copyright (c) 2026 Epsilon Records. All rights reserved until a licence is chosen at launch.

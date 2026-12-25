@@ -1,0 +1,138 @@
+from html.parser import HTMLParser
+import hashlib
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+
+from build import ROOT, build
+
+CONTENT = json.loads((ROOT / "content/site.json").read_text())
+ON = {"SITE_FORM": "1"}
+ENDPOINT = {"SITE_FORM": "1", "SITE_FORM_ENDPOINT": "https://forms.example/request"}
+
+
+class Reader(HTMLParser):
+    def __init__(self, text):
+        super().__init__()
+        self.tags, self.text, self.skip = [], [], False
+        self.feed(text)
+
+    def handle_starttag(self, tag, attrs):
+        self.tags.append((tag, dict(attrs)))
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+    @property
+    def words(self):
+        return " ".join("".join(self.text).split())
+
+
+class SiteTest(unittest.TestCase):
+    def make(self, **env):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        site = Path(temp.name) / "dist"
+        build(site, {"SITE_LAUNCH": "0", "SITE_FORM": "0", "SITE_FORM_ENDPOINT": "", **env})
+        return site
+
+    def test_defaults_are_off(self):
+        self.assertEqual(json.loads((ROOT / "settings.json").read_text()),
+                         {"launch": False, "form": False, "form_endpoint": ""})
+
+    def test_one_setting_removes_noindex(self):
+        preview, live = self.make(), self.make(SITE_LAUNCH="1")
+        for name in ("index.html", "story/index.html", "_headers"):
+            self.assertIn("noindex", (preview / name).read_text())
+            self.assertNotIn("noindex", (live / name).read_text())
+        self.assertIn("noindex", (live / "404.html").read_text())
+        self.assertNotIn("Sitemap", (preview / "robots.txt").read_text())
+        self.assertIn("Sitemap: https://epsilon.ceo/sitemap.xml", (live / "robots.txt").read_text())
+
+    def test_form_off_ships_nothing(self):
+        site = self.make()
+        for file in site.rglob("*.html"):
+            self.assertNotRegex(file.read_text(), r"<(form|input|button|script)\b|#request")
+        self.assertIn("form-action 'none'", (site / "_headers").read_text())
+
+    def test_form_on(self):
+        site = self.make(**ON)
+        page = Reader((site / "index.html").read_text())
+        self.assertEqual([a["name"] for t, a in page.tags if t == "input"],
+                         ["name", "email", "company", "agents"])
+        self.assertIn("disabled", next(a for t, a in page.tags if t == "button"))
+        self.assertNotIn("action", next(a for t, a in page.tags if t == "form"))
+        self.assertIn("form-action 'none'", (site / "_headers").read_text())
+        site = self.make(**ENDPOINT)
+        page = Reader((site / "index.html").read_text())
+        self.assertNotIn("disabled", next(a for t, a in page.tags if t == "button"))
+        self.assertIn("form-action https://forms.example;", (site / "_headers").read_text())
+
+    def test_bad_settings_fail(self):
+        for env in ({"SITE_LAUNCH": "1", **ON}, {"SITE_LAUNCH": "yes"},
+                    {"SITE_FORM_ENDPOINT": "http://forms.example"}):
+            with self.assertRaises(ValueError):
+                self.make(**env)
+
+    def test_approved_wording(self):
+        words = Reader((self.make() / "index.html").read_text()).words
+        for text in (
+            "Run your company with a team of AI agents, and stay in charge.",
+            "Founding customers pay a flat $49 a month, plus tax where it applies, for any number "
+            "of agents. We set it up with you, and you pay only once it works. Cancel any month, "
+            "with a full refund in the first 30 days.",
+            "Ask to be a founding customer", "nothing is charged until terms are agreed",
+            "Powered by EpsilonKit", "Made by Epsilon", "arriving in January",
+            "Up to 5 active agents", "$149", "$399", "Over 40 active agents", "Talk to us",
+        ):
+            self.assertIn(text, words)
+
+    def test_limits(self):
+        for env in ({}, ON, ENDPOINT):
+            site = self.make(**env)
+            for file in site.rglob("*"):
+                if file.is_file():
+                    self.assertNotIn(b"orca", file.read_bytes().lower(), file.name)
+            for name in ("index.html", "404.html"):
+                self.assertNotRegex((site / name).read_text().lower(),
+                                    r"uptime|breakthrough|frontier|iphone|download|windows|linux|intel|12 months|first 10")
+
+    def test_story_changes_only_what_is_listed(self):
+        original = Reader((ROOT / "content/story-original.html").read_text()).words
+        for change in CONTENT["story"]["changes"]:
+            original = original.replace(change["old"], change["new"])
+        html = (self.make() / "story/index.html").read_text()
+        article = html[html.index("<article"):html.index("</article>") + 10]
+        self.assertEqual(Reader(article).words, original)
+        self.assertIn('<link rel="canonical" href="https://epsilonkit.co/blog/unicorn-business-factory/">', html)
+
+    def test_links_and_requests_stay_inside(self):
+        site = self.make(**ON)
+        for file in site.rglob("*.html"):
+            for tag, attrs in Reader(file.read_text()).tags:
+                url = attrs.get("src") or (attrs.get("href") if tag in ("a", "link") else None)
+                if not url or url.startswith("mailto:"):
+                    continue
+                if url.startswith("https://"):
+                    self.assertTrue(tag == "a" or attrs.get("rel") == "canonical", url)
+                    continue
+                path, _, anchor = url.partition("#")
+                target = site / path.lstrip("/") if path else file
+                target = target / "index.html" if target.is_dir() else target
+                self.assertTrue(target.is_file(), url)
+                if anchor:
+                    self.assertIn(f'id="{anchor}"', target.read_text(), url)
+
+    def test_brand_tokens(self):
+        pin = json.loads((ROOT / "tokens.lock.json").read_text())
+        self.assertEqual(hashlib.sha256((ROOT / "static/tokens.css").read_bytes()).hexdigest(), pin["sha256"])
+        css = (ROOT / "static/style.css").read_text()
+        defined = set(re.findall(r"(--[\w-]+):", (ROOT / "static/tokens.css").read_text()))
+        self.assertLessEqual(set(re.findall(r"var\((--[\w-]+)\)", css)), defined)
+        self.assertNotRegex(css, r"#[0-9a-fA-F]{3,8}\b|rgba?\(|\d+m?s\b|gradient|font-size:(?!var)|radius:(?!var)")
+
+
+if __name__ == "__main__":
+    unittest.main()

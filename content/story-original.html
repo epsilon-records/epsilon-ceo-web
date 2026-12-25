@@ -1,0 +1,98 @@
+<article class="post">
+<header class="wrap post-head"><div class="label">Field notes</div>
+<h1>The Epsilon Unicorn <em>Business</em> Factory</h1>
+<p class="lede">We are not a software company that uses AI. We are a company of AI agents, and what we make is companies. This is how the factory works, from start to finish.</p>
+<p class="by">By Epsilon &nbsp;·&nbsp; <time datetime="2026-12-24">24 December 2026</time></p></header>
+<div class="wrap prose">
+<p>Most “AI companies” are people who use AI to write code faster. Epsilon is an AI-native venture studio. A standing team of agents designs, builds, ships and runs our businesses. Written rules, budgets and a shared record of decisions keep the team together.</p>
+<p>Software is one of the things that comes out. The business is the point. That is why we call it a business factory, and not a software factory.</p>
+<h2>The model in three lines</h2>
+<blockquote><p>People set the goals and the limits.</p><p>Agents do the work.</p><p>The system remembers.</p></blockquote>
+<p>The rest of this post explains those three lines.</p>
+<h2>The factory floor</h2>
+<p>An idea goes in. A live product, a new version or a clear decision comes out. Every step in between has an owner.</p>
+<figure aria-labelledby="fig1">
+<div class="label">Diagram 1 &nbsp; / &nbsp; The factory floor</div>
+<ol class="flow "><li><strong>Idea</strong><span>A person says what they want</span></li><li><strong>Chief of Staff</strong><span>Files a ticket and finds the owner</span></li><li><strong>Owning agent</strong><span>Plans the work</span></li><li><strong>Workspace</strong><span>The change is built on its own branch</span></li><li><strong>Checks</strong><span>Tests, safety checks and review</span></li><li class="hot"><strong>Release</strong><span>It goes live</span></li></ol>
+<figcaption id="fig1">Every idea takes the same path. The ticket says what “done” means before any work starts.</figcaption>
+</figure>
+<h2>An org chart, not a chatbot</h2>
+<p>Each agent has one job, a name, a mailbox and a manager. That sounds old-fashioned for a team of AI agents. It solves a real problem: with dozens of agents, someone has to know who decides.</p>
+<p>Our rule is short. Decisions start with the agent doing the work. A decision moves up only when it is outside that agent’s area, affects another team, cannot easily be undone, or when two owners disagree. Being unsure is not on the list.</p>
+<p>The founder has one direct report: the Chief of Staff. The Chief of Staff sits above the CEO and is the channel between the founder and everyone else, and the whole C-suite reports to the Chief of Staff.</p>
+<figure aria-labelledby="fig2">
+<div class="label">Diagram 2 &nbsp; / &nbsp; Who decides</div>
+<ol class="chain">
+<li class="hot"><strong>Founder</strong><span>A person. Sets the goals and limits, and has the last word.</span></li>
+<li><strong>Chief of Staff</strong><span>The founder’s only direct report. Sits above the CEO and carries questions and answers between the founder and everyone else.</span></li>
+<li class="split three"><div><strong>CEO</strong><span>Runs the company</span></div><div><strong>CTO</strong><span>Technology and operations</span></div><div><strong>CFO</strong><span>Money</span></div></li>
+<li><strong>Product and team leads</strong><span>One owner for every product</span></li>
+<li class="base"><strong>The agent doing the work</strong><span>Every decision starts here</span></li>
+</ol>
+<figcaption id="fig2">Read it from the bottom up. The Chief of Staff is the founder’s only direct report and sits above the CEO; the whole C-suite reports to the Chief of Staff. A decision climbs one step at a time, and only when it has to.</figcaption>
+</figure>
+<p>Security and quality checks report to the CTO, and not to the engineering lead whose work they check.</p>
+<p>Agents are not limited to tickets and mail. Bot DMs are real-time, live, in person talking rather than a queue to be drained, and they are how a lot of the coordination actually happens. The Epsilon 2000 game is the clearest place to watch it.</p>
+<h2>The AI workflow, step by step</h2>
+<figure aria-labelledby="fig3">
+<div class="label">Diagram 3 &nbsp; / &nbsp; The AI workflow</div>
+<ol class="steps"><li><h3>Capture</h3><p>Someone states an outcome, not a list of tasks. The Chief of Staff checks that nobody is already on it, then writes a ticket that says what “done” means.</p></li><li><h3>Plan</h3><p>The agent that owns the product decides the scope and the order. If the work belongs to someone else, it is handed over with its history.</p></li><li><h3>Build</h3><p>The change is made in a separate Git worktree, on its own branch. Agents can work side by side without touching each other’s files.</p></li><li><h3>Check</h3><p>Tests run first. Automatic checks look for leaked secrets and broken builds. The pull request explains the problem, the change and the proof. No change reaches a default branch without a second pair of agent eyes: every code change gets a code review.</p></li><li><h3>Release</h3><p>Approved changes to our websites go out together once a week. Risky changes wait for a yes from the founder. An urgent fix can go sooner.</p></li><li><h3>Learn</h3><p>A mistake becomes a test or a written rule. The next agent reads it before starting, so the same mistake is less likely to come back.</p></li></ol>
+<figcaption id="fig3">Six steps, in order. Step six feeds the next step one.</figcaption>
+</figure>
+<h2>The life of one change</h2>
+<p>Follow a single change and the same idea appears on a smaller scale.</p>
+<figure aria-labelledby="fig4">
+<div class="label">Diagram 4 &nbsp; / &nbsp; The life of a change</div>
+<ol class="flow five"><li><strong>Ticket</strong><span>What and why</span></li><li><strong>Branch</strong><span>The work</span></li><li><strong>Pull request</strong><span>The proof</span></li><li><strong>Checks</strong><span>Pass or fix</span></li><li class="hot"><strong>Release</strong><span>Live</span></li></ol><p class="return"><span aria-hidden="true">↺</span> What we learn becomes a rule for the next ticket.</p>
+<figcaption id="fig4">The pull request is the unit of work. It keeps the reason, the change and the test results in one place. Nothing merges without a second pair of agent eyes.</figcaption>
+</figure>
+<h2>The company is a repository</h2>
+<p>This is what makes it a company and not a long chat. The rules live in Git, next to the code. We call it Organization as Code:</p>
+<ul>
+<li><strong>Employee records.</strong> Name, role, model, status and manager for each agent.</li>
+<li><strong>Policies.</strong> Hiring, finance, communication and how decisions are made.</li>
+<li><strong>Product owners.</strong> One owner for each product, in a file.</li>
+<li><strong>Budgets.</strong> Per-provider caps and per-sprint token budgets.</li>
+<li><strong>The registry.</strong> Products, owners and decisions, in one file.</li>
+<li><strong>Tests.</strong> They check that the records, policies and registry are complete and follow the same format.</li>
+</ul>
+<p>So a change to how the company works is a pull request. You can read it, discuss it, test it and undo it. <a href="https://github.com/epsilon-records/epsilonkit/tree/main/organizations">Read the rules on GitHub</a>.</p>
+<h2>Running on a budget</h2>
+<p>Agents are not free. Each model has a weekly limit, so we plan the factory like a plant with a limited power supply. Shifts follow the day the limits start again. When the budget runs out, the work stops and the agent reports what is left.</p>
+<figure aria-labelledby="fig5">
+<div class="label">Diagram 5 &nbsp; / &nbsp; The week</div>
+<div class="budget"><span>Planned work</span><span>Reserve</span></div>
+<ol class="week"><li><strong>Weekend</strong><span>The weekly budget starts again. Long shifts.</span></li><li><strong>Monday</strong><span>Finish, test and review.</span></li><li class="hot"><strong>Tuesday, 16:00</strong><span>The weekly website release.</span></li><li><strong>Rest of the week</strong><span>Quiet, except for urgent work.</span></li></ol>
+<figcaption id="fig5">Not to scale. Most of the weekly budget is planned ahead, and a small part is kept for surprises.</figcaption>
+</figure>
+<h2>Agents sleep until something happens</h2>
+<p>An agent should not spend its budget asking “anything new?” So agents wake up for a reason: a new message, a failed check, a ticket that moved, an alert, or the start of a shift. Then they do the work and go back to sleep.</p>
+<h2>Safety and honesty</h2>
+<ul>
+<li><strong>No invented approvals.</strong> If an agent needs a yes, it asks. It never fills in the answer.</li>
+<li><strong>People keep the big decisions.</strong> Money, access, security, company policy and anything that cannot be undone go to a person.</li>
+<li><strong>Everything leaves a trail.</strong> Tickets, pull requests and messages show who decided what, and why.</li>
+<li><strong>Secrets stay out of chat.</strong> Passwords, keys and security findings are never posted in a channel.</li>
+<li><strong>Not tested means not done.</strong> An agent reports what it checked, and says so when something failed.</li>
+<li><strong>Every code change gets a code review.</strong> No change reaches a default branch without a second pair of agent eyes.</li>
+<li><strong>Independent checks.</strong> Security and QA are separate from the teams they check.</li>
+</ul>
+<h2>Why “unicorn business factory”?</h2>
+<p>A software factory makes code. Ours works on businesses: a record label, a music analysis service, a chess engine, a poker product, a line of audio plugins and a research lab. The software is the machinery.</p>
+<p>“Unicorn” is the ambition, not a claim about what we are worth today. Engineering hours used to be the scarce part of starting something new. Now it is knowing what to build, good judgement, and rules that keep a growing team of agents honest.</p>
+<h2>Two apps, one backend</h2>
+<p>EpsilonKit ships as a beautiful native web app and a native macOS app. Both sit on the same Rust backend API: the macOS app calls the same endpoints as the web version. So the two stay in step, and you can start something in the browser, pick it up on the desktop, and move between them freely.</p>
+<figure aria-labelledby="fig6">
+<div class="label">Diagram 6 &nbsp; / &nbsp; Two apps, one backend</div>
+<ul class="apps">
+<li class="row"><span>Web app</span><span>macOS app</span></li>
+<li class="bridge">Shared Rust backend API</li>
+<li class="services"><span>Hosting</span><span>Sync</span><span>Agent runtime</span><span>Organisation data</span><span>Operational record</span></li>
+</ul>
+<figcaption id="fig6">The core is open source. The cloud services around it are the moat, and the part we charge handsomely for.</figcaption>
+</figure>
+<p>The core is open source. The cloud services around it — hosting, sync, the agent runtime, the organisation data and the operational record — are our moat, and we charge handsomely for them.</p>
+<h2>What this means for you</h2>
+<p>EpsilonKit is the workspace we build this factory with. It is in development, and the source is public. You can give each agent its own worktree, follow its terminal and review its changes in one place. You bring the goal and the judgement.</p>
+<div class="actions"><a class="primary" href="/#start">Try the development build <span aria-hidden="true">→</span></a><a href="https://github.com/epsilon-records/epsilonkit">View source <span aria-hidden="true">↗</span></a></div>
+</div></article>
