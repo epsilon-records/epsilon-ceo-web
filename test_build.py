@@ -6,7 +6,7 @@ import re
 import tempfile
 import unittest
 
-from build import ROOT, build
+from build import PRODUCT_LINE, ROOT, build, check_names
 
 CONTENT = json.loads((ROOT / "content/site.json").read_text())
 ON = {"SITE_FORM": "1"}
@@ -92,12 +92,20 @@ class SiteTest(unittest.TestCase):
     def test_limits(self):
         for env in ({}, ON, ENDPOINT):
             site = self.make(**env)
-            for file in site.rglob("*"):
-                if file.is_file():
-                    self.assertNotIn(b"orca", file.read_bytes().lower(), file.name)
             for name in ("index.html", "404.html"):
                 self.assertNotRegex((site / name).read_text().lower(),
                                     r"uptime|breakthrough|frontier|iphone|download|windows|linux|intel|12 months|first 10")
+
+    def test_other_products_are_not_published(self):
+        source = (ROOT / "static/tokens.css").read_text()
+        site = self.make()
+        published = (site / "tokens.css").read_text()
+        self.assertNotIn("data-product", published)
+        self.assertEqual(published, PRODUCT_LINE.sub("", source))
+        for name in (PRODUCT_LINE.findall(source)[0], "Orca"):
+            (site / "extra.txt").write_text(f"about {name}")
+            with self.assertRaises(ValueError):
+                check_names(site)
 
     def test_story_changes_only_what_is_listed(self):
         original = Reader((ROOT / "content/story-original.html").read_text()).words

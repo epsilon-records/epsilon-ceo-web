@@ -7,6 +7,7 @@ from html import escape
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import sys
 from urllib.parse import urlsplit
@@ -33,6 +34,28 @@ def load_settings(env):
     if settings["launch"] and settings["form"] and not endpoint:
         raise ValueError("the form cannot launch without an approved form_endpoint")
     return settings
+
+
+PRODUCT_LINE = re.compile(r"^  :root\[data-product='([\w-]+)'\] \{.*\}\n", re.M)
+
+
+def check_names(output):
+    """Fail if a product name from the brand kit, or the name of our internal tool, is published."""
+    names = set(PRODUCT_LINE.findall((ROOT / "static/tokens.css").read_text()))
+    if not names:
+        raise ValueError("found no product names in tokens.css, so the name check would miss them")
+    # EpsilonKit is linked on purpose. "Plugins" is an ordinary word in the story.
+    names = names - {"epsilonkit", "plugins"} | {"orca"}
+    for file in sorted(output.rglob("*")):
+        if not file.is_file():
+            continue
+        text = f"{file.relative_to(output)}\n".encode() + file.read_bytes()
+        # Our own web and email domain is the one allowed use.
+        text = text.lower().replace(b"madebyepsilon.com", b"")
+        for name in names:
+            if name.encode() in text:
+                raise ValueError(f"{name} must not be published: {file.relative_to(output)}")
+    return len(names)
 
 
 def story(content):
@@ -211,6 +234,9 @@ def build(output, env):
     if output.exists():
         shutil.rmtree(output)
     shutil.copytree(ROOT / "static", output)
+    # The committed kit file stays unchanged. The published copy leaves out other products.
+    tokens = output / "tokens.css"
+    tokens.write_text(PRODUCT_LINE.sub("", tokens.read_text()))
     s, m, h = content["story"], content["missing"], content["home"]
     origin = f'<p class="wrap origin"><a href="{escape(s["canonical"])}">{escape(s["origin"])}</a></p>'
     pages = {
@@ -237,6 +263,7 @@ def build(output, env):
     (output / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f"<url><loc>{base}/</loc></url>\n</urlset>\n")
+    print(f"Name check passed: none of {check_names(output)} names found.")
 
 
 if __name__ == "__main__":

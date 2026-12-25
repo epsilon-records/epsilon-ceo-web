@@ -45,7 +45,8 @@ netlify deploy --no-build --dir dist --site epsilon-ceo --alias preview
 ## Brand and fonts
 
 `static/tokens.css` is the brand kit's version 1.0.0, unchanged. `tokens.lock.json` holds its
-checksum. Space Grotesk and JetBrains Mono are under the SIL Open Font License, in `static/fonts`.
+checksum. The build publishes a copy without the lines for other products, and fails if one of
+their names is in the output. Space Grotesk and JetBrains Mono are under the SIL Open Font License, in `static/fonts`.
 
 ## Licence
 
