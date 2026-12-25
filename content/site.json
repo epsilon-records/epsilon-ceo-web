@@ -4,40 +4,69 @@
   "email": "hello@madebyepsilon.com",
   "home": {
     "title": "Epsilon CEO: run your company with a team of AI agents",
-    "description": "Give AI agents jobs, approve their work, see what they did and learn from every mistake. An early version arrives in January, set up with you on Macs with an Apple chip.",
+    "description": "Give AI agents jobs, approve their work and see what they did. Early version, set up with you, on Apple-chip Macs. First installs from the week of 18 January.",
     "headline": "Run your company with a team of AI agents, and stay in charge.",
-    "early_label": "Early version",
-    "early": "This is an early version, arriving in January. We set it up with you, on Macs with an Apple chip.",
+    "early": "Early version, set up with you, on Apple-chip Macs. First installs from the week of 18 January.",
     "intro": "Agents do the work. You decide what they work on and what gets approved.",
-    "hero_link": "See the founding customer offer",
+    "hero_link": "See the beta offer",
     "prices_link": "See the prices"
   },
   "features": {
-    "heading": "What it does",
+    "heading": "What works today",
     "items": [
-      {"title": "Give agents jobs", "text": "You say what needs doing, and an agent takes the job."},
-      {"title": "Approve their work", "text": "You look at the work and say yes or no."},
-      {"title": "See what they did", "text": "You can see which jobs were done and the work that came back."},
-      {"title": "Learn from every mistake", "text": "When something goes wrong, you decide what should change and write it down for next time."}
+      {
+        "title": "Give agents jobs",
+        "text": "You say what needs doing, and an agent takes the job."
+      },
+      {
+        "title": "Approve their work",
+        "text": "Agents ask you questions, and you answer with a button."
+      },
+      {
+        "title": "See what they did",
+        "text": "You can see which jobs were done and the work that came back."
+      },
+      {
+        "title": "Learn from every mistake",
+        "text": "For now, turning mistakes into rules is done with our help."
+      }
     ]
   },
-  "founding": {
-    "kicker": "Founding customers",
-    "heading": "Start with us in January",
-    "offer": "Founding customers pay a flat $49 a month, plus tax where it applies, for any number of agents. We set it up with you, and you pay only once it works. Cancel any month, with a full refund in the first 30 days.",
-    "button": "Ask to be a founding customer",
-    "note": "This is an early version, and nothing is charged until terms are agreed.",
+  "beta": {
+    "kicker": "Beta testers",
+    "heading": "Join the beta",
+    "offer": "Free for life for our first 100 beta testers. We set it up with you. You use and pay for your own AI accounts.",
+    "button": "Apply to be a beta tester",
     "address": "The button opens an email to"
   },
   "prices": {
-    "heading": "Prices",
+    "heading": "Planned prices after the beta",
     "intro": "Monthly prices, by number of active agents.",
     "accounts": "You use your own AI accounts and pay for them yourself. That cost is separate from these prices.",
     "plans": [
-      {"name": "Solo", "size": "Up to 5 active agents", "price": "$49", "unit": "a month"},
-      {"name": "Team", "size": "Up to 15 active agents", "price": "$149", "unit": "a month"},
-      {"name": "Company", "size": "Up to 40 active agents", "price": "$399", "unit": "a month"},
-      {"name": "Enterprise", "size": "Over 40 active agents", "contact": "Talk to us"}
+      {
+        "name": "Solo",
+        "size": "Up to 5 active agents",
+        "price": "$49",
+        "unit": "a month"
+      },
+      {
+        "name": "Team",
+        "size": "Up to 15 active agents",
+        "price": "$149",
+        "unit": "a month"
+      },
+      {
+        "name": "Company",
+        "size": "Up to 40 active agents",
+        "price": "$399",
+        "unit": "a month"
+      },
+      {
+        "name": "Enterprise",
+        "size": "Over 40 active agents",
+        "contact": "Talk to us"
+      }
     ]
   },
   "about": {

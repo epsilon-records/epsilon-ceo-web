@@ -39,6 +39,7 @@ a:hover{background:var(--accent);color:var(--on-accent)}
 .hero{display:grid;gap:var(--space-7);padding-block:var(--space-7)}
 .hero-text{display:grid;gap:var(--space-5);align-content:center;justify-items:start}
 .early{padding:var(--space-2) var(--space-3);background:var(--surface);border:var(--border-width) solid var(--line);border-radius:var(--radius)}
+.early span{white-space:nowrap}
 .lede{font-size:var(--step-1);max-width:34em}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-5)}
 
@@ -52,9 +53,9 @@ a:hover{background:var(--accent);color:var(--on-accent)}
 .signal li::before{content:counter(n);grid-row:span 2;font:700 var(--step-4)/1 var(--font-mono);color:var(--signal-lime);text-shadow:var(--signal-glow)}
 .signal li p{grid-column:2}
 
-.founding{display:grid;gap:var(--space-5);padding:var(--space-5);background:var(--surface);border:var(--border-width) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.founding .kicker{width:fit-content;padding:var(--space-1) var(--space-2);background:var(--accent);color:var(--on-accent)}
-.founding h2{margin-block:var(--space-3) var(--space-4);font-size:var(--step-4)}
+.beta{display:grid;gap:var(--space-5);padding:var(--space-5);background:var(--surface);border:var(--border-width) solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.beta .kicker{width:fit-content;padding:var(--space-1) var(--space-2);background:var(--accent);color:var(--on-accent)}
+.beta h2{margin-block:var(--space-3) var(--space-4);font-size:var(--step-4)}
 .offer{font-size:var(--step-1)}
 .ask{display:grid;gap:var(--space-4);align-content:center;justify-items:start}
 .ask .button{font-size:var(--step-1)}
@@ -137,7 +138,7 @@ figure li.hot,.apps .bridge{background:var(--accent);color:var(--on-accent)}
 }
 @media(min-width:960px){
 .hero{grid-template-columns:7fr 5fr;padding-block:var(--space-8)}
-.founding{grid-template-columns:3fr 2fr;gap:var(--space-7);padding:var(--space-6)}
+.beta{grid-template-columns:3fr 2fr;gap:var(--space-7);padding:var(--space-6)}
 .steps{grid-template-columns:repeat(3,1fr)}
 .week{grid-template-columns:repeat(4,1fr)}
 .flow{grid-template-columns:repeat(6,1fr);gap:var(--space-5)}

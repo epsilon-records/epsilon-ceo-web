@@ -153,7 +153,7 @@ def form(content, settings):
 
 def home(content, settings):
     e = escape
-    h, f, o, p, a = (content[k] for k in ("home", "features", "founding", "prices", "about"))
+    h, f, o, p, a = (content[k] for k in ("home", "features", "beta", "prices", "about"))
     mail = f'mailto:{content["email"]}'
     talk = "#request" if settings["form"] else mail
     items = "\n".join(f'<li><h3>{e(i["title"])}</h3><p>{e(i["text"])}</p></li>' for i in f["items"])
@@ -165,9 +165,9 @@ def home(content, settings):
     return f"""<section class="hero wrap">
 <div class="hero-text">
 <h1>{e(h['headline'])}</h1>
-<p class="early"><strong>{e(h['early'])}</strong></p>
+<p class="early"><strong>{e(h['early']).replace('Apple-chip', '<span>Apple-chip</span>')}</strong></p>
 <p class="lede">{e(h['intro'])}</p>
-<p class="actions"><a class="button" href="#founding">{e(h['hero_link'])}</a> <a class="text-link" href="#prices">{e(h['prices_link'])}</a></p>
+<p class="actions"><a class="button" href="#beta">{e(h['hero_link'])}</a> <a class="text-link" href="#prices">{e(h['prices_link'])}</a></p>
 </div>
 <div class="signal" data-signal="dark">
 <h2>{e(f['heading'])}</h2>
@@ -177,15 +177,14 @@ def home(content, settings):
 </div>
 </section>
 <div class="wrap">
-<section class="founding" id="founding" aria-labelledby="founding-heading">
+<section class="beta" id="beta" aria-labelledby="beta-heading">
 <div>
 <p class="kicker">{e(o['kicker'])}</p>
-<h2 id="founding-heading">{e(o['heading'])}</h2>
+<h2 id="beta-heading">{e(o['heading'])}</h2>
 <p class="offer">{e(o['offer'])}</p>
 </div>
 <div class="ask">
 <a class="button" href="{e(mail)}">{e(o['button'])}</a>
-<p>{e(o['note'])}</p>
 <p>{e(o['address'])} {e(content['email'])}.</p>
 </div>
 </section>
