@@ -106,7 +106,7 @@ class SiteTest(unittest.TestCase):
     def test_limits(self):
         for env in ({}, ON, ENDPOINT):
             site = self.make(**env)
-            for name in ("index.html", "404.html"):
+            for name in ("index.html", "story/index.html", "404.html"):
                 self.assertNotRegex((site / name).read_text().lower(),
                                     r"uptime|breakthrough|frontier|iphone|download|windows|linux|intel|founding|refund|\btax\b")
 
