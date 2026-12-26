@@ -11,7 +11,15 @@ published EpsilonKit post in `content/story-original.html`. Its wording changes 
 `story.changes` list in `content/site.json`: remove one to reject it, add one to approve
 another. The build fails if an old sentence is not found exactly once.
 
-`static/share.png` is a picture of `tools/share.html`. Take it again if the headline changes.
+`static/og.png` is a picture of `tools/share.html`, and the `icon-*.png` files are pictures of
+`static/mark.svg`. Take them again if the headline or the mark changes:
+
+```sh
+NODE_PATH=/path/to/node_modules CHROME=/path/to/chrome node scripts/make-og.mjs
+```
+
+Change the date in `static/humans.txt` when the site changes. `llms.txt`, the web manifest and the
+structured data are built from `content/site.json`.
 
 ## Settings
 
@@ -34,10 +42,13 @@ another. The build fails if an old sentence is not found exactly once.
 ```sh
 python3 build.py
 python3 -m unittest
+npm run check:seo
 NODE_PATH=/path/to/node_modules CHROME=/path/to/chrome node tools/check.mjs dist
 ```
 
-The build and tests need only Python. The browser check needs `playwright-core` and `axe-core`.
+The build needs only Python. `check:seo` reads `dist` and needs only Node, and the tests run it on a
+preview build and a launch build. The story's canonical address is on epsilonkit.co, so the check
+expects it there and not in the sitemap. The browser check needs `playwright-core` and `axe-core`.
 
 ## Deploy a draft
 

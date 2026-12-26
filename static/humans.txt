@@ -1,0 +1,14 @@
+/* TEAM */
+Name: Epsilon
+Role: Design, writing and engineering
+Site: https://madebyepsilon.com/
+Contact: hello@madebyepsilon.com
+
+/* SITE */
+Name: Epsilon CEO
+Site: https://epsilon.ceo/
+Last update: 2026-12-25
+Language: English
+Doctype: HTML5
+Standards: HTML5, CSS3, WCAG 2.2 AA
+Software: Python static build, Netlify

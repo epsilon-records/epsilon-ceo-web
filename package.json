@@ -1,0 +1,9 @@
+{
+  "name": "epsilon-ceo",
+  "private": true,
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "python3 -m unittest",
+    "check:seo": "node scripts/check-seo.mjs dist"
+  }
+}

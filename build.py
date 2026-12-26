@@ -87,21 +87,78 @@ def story(content):
     return text
 
 
+# The page background from the brand kit: --bg, as a plain colour for the browser and the manifest.
+THEME = "#f5fdda"
+
+
+def structured_data(content, path):
+    """JSON-LD for every page, plus the app on the home page. No prices, because the offer is not final."""
+    base, studio = content["url"], "https://madebyepsilon.com"
+    organization = {"@id": f"{studio}/#organization"}
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Organization", **organization, "name": "Epsilon", "url": studio,
+         "logo": f"{base}/icon-512.png", "email": content["email"]},
+        {"@type": "WebSite", "@id": f"{base}/#website", "name": content["name"], "url": f"{base}/",
+         "inLanguage": "en", "publisher": organization}]}
+    if path == "/":
+        data["@graph"].append({
+            "@type": "SoftwareApplication", "@id": f"{base}/#app", "name": content["name"], "url": f"{base}/",
+            "description": content["home"]["description"], "applicationCategory": "BusinessApplication",
+            "operatingSystem": "macOS", "image": f"{base}/og.png", "publisher": organization})
+    text = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{text}</script>\n'
+
+
+def manifest(content):
+    return json.dumps({
+        "name": content["name"], "short_name": content["name"], "description": content["home"]["description"],
+        "lang": "en", "start_url": "/", "scope": "/", "display": "browser",
+        "theme_color": THEME, "background_color": THEME,
+        "icons": [{"src": f"/icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png"}
+                  for size in (192, 512)]}, indent=2) + "\n"
+
+
+def llms(content):
+    base, h, a = content["url"], content["home"], content["about"]
+    return f"""# {content['name']}
+
+> {h['description']}
+
+{h['intro']}
+
+## Pages
+
+- [Home]({base}/): {h['headline']}
+- [{content['prices']['heading']}]({base}/#prices): {content['prices']['intro']}
+- [{a['story_heading']}]({base}/story/): {a['story_text']}
+
+## Related
+
+- [EpsilonKit](https://epsilonkit.co/): {a['powered_text']}
+- [Epsilon](https://madebyepsilon.com/): The studio that makes {content['name']}.
+"""
+
+
 def page(content, settings, body, *, title, description, canonical, path, kind="website", index=True):
     e = escape
     noindex = "" if settings["launch"] and index else '<meta name="robots" content="noindex">\n'
     canonical_tag = f'<link rel="canonical" href="{e(canonical)}">\n' if canonical else ""
-    share = f'{content["url"]}/share.png'
-    social = "" if not canonical else f"""<meta property="og:type" content="{kind}">
+    share = f'{content["url"]}/og.png'
+    alt = f"{e(content['name'])}. {e(content['home']['headline'])}"
+    og_url = f'<meta property="og:url" content="{e(canonical)}">\n' if canonical else ""
+    social = f"""<meta property="og:type" content="{kind}">
 <meta property="og:site_name" content="{e(content['name'])}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
-<meta property="og:url" content="{e(canonical)}">
-<meta property="og:image" content="{share}">
+{og_url}<meta property="og:image" content="{share}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{e(content['name'])}. {e(content['home']['headline'])}">
+<meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(description)}">
+<meta name="twitter:image" content="{share}">
+<meta name="twitter:image:alt" content="{alt}">
 """
     current = ' aria-current="page"'
     return f"""<!doctype html>
@@ -112,13 +169,15 @@ def page(content, settings, body, *, title, description, canonical, path, kind="
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 {noindex}{canonical_tag}{social}<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="{THEME}">
 <link rel="preload" href="/fonts/space-grotesk-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/tokens.css">
 <link rel="stylesheet" href="/style.css">
-</head>
+{structured_data(content, path)}</head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
@@ -231,7 +290,7 @@ def headers(settings):
         target = f"{parts.scheme}://{parts.netloc}"
     robots = "" if settings["launch"] else "  X-Robots-Tag: noindex\n"
     return f"""/*
-{robots}  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action {target}; frame-ancestors 'none'
+{robots}  Content-Security-Policy: default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action {target}; frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -240,6 +299,8 @@ def headers(settings):
   Cross-Origin-Opener-Policy: same-origin
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+/site.webmanifest
+  Content-Type: application/manifest+json
 """
 
 
@@ -272,6 +333,9 @@ def build(output, env):
         (output / name).parent.mkdir(exist_ok=True)
         (output / name).write_text(text)
     (output / "_headers").write_text(headers(settings))
+    (output / "site.webmanifest").write_text(manifest(content))
+    (output / "llms.txt").write_text(llms(content))
+    shutil.copy(output / "mark.svg", output / "favicon.svg")
     # Crawling stays allowed in the preview, because a crawler must read a page to see noindex.
     sitemap = f"\nSitemap: {base}/sitemap.xml" if settings["launch"] else ""
     (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\n{sitemap}\n".replace("\n\n\n", "\n"))
