@@ -3,6 +3,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -54,7 +56,7 @@ class SiteTest(unittest.TestCase):
     def test_form_off_ships_nothing(self):
         site = self.make()
         for file in site.rglob("*.html"):
-            self.assertNotRegex(file.read_text(), r"<(form|input|button|script)\b|#request")
+            self.assertNotRegex(file.read_text(), r'<(form|input|button|script(?! type="application/ld\+json"))\b|#request')
         self.assertIn("form-action 'none'", (site / "_headers").read_text())
 
     def test_form_on(self):
@@ -95,6 +97,33 @@ class SiteTest(unittest.TestCase):
             for name in ("index.html", "404.html"):
                 self.assertNotRegex((site / name).read_text().lower(),
                                     r"uptime|breakthrough|frontier|iphone|download|windows|linux|intel|12 months|first 10")
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_seo_standard(self):
+        def check(site):
+            return subprocess.run(["node", ROOT / "scripts/check-seo.mjs", site], capture_output=True, text=True)
+        site = self.make(SITE_LAUNCH="1")
+        for built in (self.make(), site):
+            result = check(built)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for name, old, new in (("index.html", b'name="twitter:image"', b'name="x"'),
+                               ("story/index.html", b'rel="canonical"', b'rel="x"'),
+                               ("404.html", b"application/ld+json", b"text/plain"),
+                               ("sitemap.xml", b"https://epsilon.ceo/<", b"https://epsilon.ceo/x<"),
+                               ("robots.txt", b"User-agent: *", b"User-agent: GPTBot\nDisallow: /\n\nUser-agent: *"),
+                               *((name, None, None) for name in ("og.png", "llms.txt", "humans.txt", "favicon.svg",
+                                                                 "icon-512.png", "site.webmanifest"))):
+            with self.subTest(name):
+                good = (site / name).read_bytes()
+                if old:
+                    self.assertIn(old, good)
+                    (site / name).write_bytes(good.replace(old, new))
+                else:
+                    (site / name).unlink()
+                result = check(site)
+                (site / name).write_bytes(good)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertIn(name, result.stdout)
 
     def test_other_products_are_not_published(self):
         source = (ROOT / "static/tokens.css").read_text()
