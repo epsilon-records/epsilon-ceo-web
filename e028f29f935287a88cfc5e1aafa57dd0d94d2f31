@@ -1,0 +1,75 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "86e76e8c-3733-4efe-8cf3-86877d9666f1",
+    "model": "claude-opus-5-6",
+    "agent": "claude-code",
+    "promptCount": 1,
+    "promptTextWithheld": true,
+    "prompts": [
+      {
+        "index": 0,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6"
+      }
+    ],
+    "tokensUsed": 5660,
+    "costUsd": 2.3347,
+    "durationMs": 5043884,
+    "linesAdded": 12,
+    "linesRemoved": 3,
+    "originUrl": "https://getorigin.io/sessions/86e76e8c-3733-4efe-8cf3-86877d9666f1",
+    "timestamp": "2026-12-26T20:31:50.302Z"
+  },
+  "attribution_record": {
+    "schema_version": "1.0",
+    "revision": {
+      "vcs": "git",
+      "id": "e028f29f935287a88cfc5e1aafa57dd0d94d2f31",
+      "diff_stats": {
+        "lines_added": 12,
+        "lines_removed": 3
+      }
+    },
+    "attribution_level": "commit",
+    "recorded_at": "2026-12-26T20:31:50.302Z",
+    "producer": {
+      "name": "origin-cli",
+      "version": "0.20261226.1738"
+    },
+    "contributions": [
+      {
+        "evidence": "session_capture",
+        "agent": {
+          "id": "claude-code"
+        },
+        "session": {
+          "id": "86e76e8c-3733-4efe-8cf3-86877d9666f1",
+          "reference_uri": "https://getorigin.io/sessions/86e76e8c-3733-4efe-8cf3-86877d9666f1",
+          "started_at": "2026-12-26T19:07:46.203Z",
+          "duration_ms": 5044099,
+          "iterations": [
+            {
+              "index": 0,
+              "reference_uri": "https://getorigin.io/sessions/86e76e8c-3733-4efe-8cf3-86877d9666f1?prompt=0"
+            }
+          ],
+          "prompt_count": 1,
+          "usage": {
+            "tokens": {
+              "input": 10,
+              "output": 5650,
+              "cache_read": 666574,
+              "cache_write": 186009
+            },
+            "cost": {
+              "amount": "2.3347",
+              "currency": "USD",
+              "basis": "estimated"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
