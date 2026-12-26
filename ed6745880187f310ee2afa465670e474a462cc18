@@ -1,0 +1,14 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "detected-codex-my4dwnwg",
+    "model": "codex",
+    "promptCount": 0,
+    "promptTextWithheld": true,
+    "durationMs": 2549,
+    "linesAdded": 10,
+    "linesRemoved": 10,
+    "originUrl": "https://getorigin.io/sessions/detected-codex-my4dwnwg",
+    "timestamp": "2026-12-26T12:17:22.357Z"
+  }
+}
