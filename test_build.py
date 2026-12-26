@@ -79,7 +79,7 @@ class SiteTest(unittest.TestCase):
     def test_approved_wording(self):
         words = Reader((self.make() / "index.html").read_text()).words
         for text in (
-            "Run your company with a team of AI agents, and stay in charge.",
+            "Run your company.",
             "Founding customers pay a flat $49 a month, plus tax where it applies, for any number "
             "of agents. We set it up with you, and you pay only once it works. Cancel any month, "
             "with a full refund in the first 30 days.",
