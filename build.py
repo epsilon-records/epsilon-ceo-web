@@ -78,13 +78,10 @@ def story(content):
         if text.count(change["old"]) != 1:
             raise ValueError(f"expected exactly once in the story: {change['old']}")
         text = text.replace(change["old"], change["new"])
-    # Markup only: links that were relative to epsilonkit.co, and the signal panel.
-    for old, new in (('href="/#start"', 'href="https://epsilonkit.co/#start"'),
-                     ("<blockquote>", '<blockquote data-signal="dark">')):
-        if text.count(old) != 1:
-            raise ValueError(f"expected exactly once in the story: {old}")
-        text = text.replace(old, new)
-    return text
+    # Markup only: the signal panel.
+    if text.count("<blockquote>") != 1:
+        raise ValueError("expected exactly one quote in the story")
+    return text.replace("<blockquote>", '<blockquote data-signal="dark">')
 
 
 # The page background from the brand kit: --bg, as a plain colour for the browser and the manifest.

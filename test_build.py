@@ -151,13 +151,33 @@ class SiteTest(unittest.TestCase):
                 check_names(site)
 
     def test_story_changes_only_what_is_listed(self):
-        original = Reader((ROOT / "content/story-original.html").read_text()).words
+        source = (ROOT / "content/story-original.html").read_text()
         for change in CONTENT["story"]["changes"]:
-            original = original.replace(change["old"], change["new"])
+            source = source.replace(change["old"], change["new"])
+        original = Reader(source).words
         html = (self.make() / "story/index.html").read_text()
         article = html[html.index("<article"):html.index("</article>") + 10]
         self.assertEqual(Reader(article).words, original)
         self.assertIn('<link rel="canonical" href="https://epsilonkit.co/blog/unicorn-business-factory/">', html)
+
+    def test_approved_story_wording(self):
+        html = (self.make() / "story/index.html").read_text()
+        words = Reader(html).words
+        for text in (
+            "What we are building EpsilonKit is in development, and the first beta testers get an early version "
+            "in January. We set it up with you, on Apple-chip Macs. The core is open source. "
+            "The beta is free for our first 100 testers, who use their own AI accounts. What this means for you",
+            "You can give agents jobs, approve their work and see what they did.",
+            "Work leaves a trail. Tickets, pull requests and messages show who decided what. Secrets",
+            "Agents do the work.Written rules and records keep what we learn.",
+            "We turn a mistake into a test or a written rule. The next agent reads it before starting, "
+            "so the same mistake is less likely to come back.",
+            "We write down what we learn as a rule for the next ticket.",
+        ):
+            self.assertIn(text, words)
+        self.assertIn('<a class="primary" href="/#beta">See the beta offer <span', html)
+        self.assertNotRegex(words, r"(?i)two apps|macos app|web app|rust|handsomely|monthly price|"
+                                   r"development build|own worktree|system remembers|everything leaves|diagram 6")
 
     def test_links_and_requests_stay_inside(self):
         site = self.make(**ON)

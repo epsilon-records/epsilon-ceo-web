@@ -111,12 +111,48 @@
         "new": "EpsilonKit is in development, and the first beta testers get an early version in January."
       },
       {
-        "old": "and the part we charge handsomely for.",
-        "new": "and the part we charge a clear monthly price for."
+        "old": "<h2>Two apps, one backend</h2>",
+        "new": "<h2>What we are building</h2>"
       },
       {
-        "old": "and we charge handsomely for them.",
-        "new": "and we charge a clear monthly price for them."
+        "old": "Both sit on the same Rust backend API: the macOS app calls the same endpoints as the web version.",
+        "new": "We set it up with you, on Apple-chip Macs."
+      },
+      {
+        "old": " So the two stay in step, and you can start something in the browser, pick it up on the desktop, and move between them freely.",
+        "new": ""
+      },
+      {
+        "old": "<figure aria-labelledby=\"fig6\">\n<div class=\"label\">Diagram 6 &nbsp; / &nbsp; Two apps, one backend</div>\n<ul class=\"apps\">\n<li class=\"row\"><span>Web app</span><span>macOS app</span></li>\n<li class=\"bridge\">Shared Rust backend API</li>\n<li class=\"services\"><span>Hosting</span><span>Sync</span><span>Agent runtime</span><span>Organisation data</span><span>Operational record</span></li>\n</ul>\n<figcaption id=\"fig6\">The core is open source. The cloud services around it are the moat, and the part we charge handsomely for.</figcaption>\n</figure>\n",
+        "new": ""
+      },
+      {
+        "old": "The cloud services around it — hosting, sync, the agent runtime, the organisation data and the operational record — are our moat, and we charge handsomely for them.",
+        "new": "The beta is free for our first 100 testers, who use their own AI accounts."
+      },
+      {
+        "old": "<a class=\"primary\" href=\"/#start\">Try the development build <span",
+        "new": "<a class=\"primary\" href=\"/#beta\">See the beta offer <span"
+      },
+      {
+        "old": "You can give each agent its own worktree, follow its terminal and review its changes in one place.",
+        "new": "You can give agents jobs, approve their work and see what they did."
+      },
+      {
+        "old": "<strong>Everything leaves a trail.</strong> Tickets, pull requests and messages show who decided what, and why.",
+        "new": "<strong>Work leaves a trail.</strong> Tickets, pull requests and messages show who decided what."
+      },
+      {
+        "old": "The system remembers.",
+        "new": "Written rules and records keep what we learn."
+      },
+      {
+        "old": "A mistake becomes a test or a written rule.",
+        "new": "We turn a mistake into a test or a written rule."
+      },
+      {
+        "old": "What we learn becomes a rule for the next ticket.",
+        "new": "We write down what we learn as a rule for the next ticket."
       }
     ]
   },
