@@ -1,9 +1,9 @@
 {
-  "name": "CEO by Epsilon",
+  "name": "CEO",
   "url": "https://epsilon.ceo",
   "email": "hello@madebyepsilon.com",
   "home": {
-    "title": "CEO by Epsilon — Run your company.",
+    "title": "CEO — Run your company.",
     "description": "Give AI agents jobs, approve their work, see what they did and learn from every mistake. An early version arrives in January, set up with you on Macs with an Apple chip.",
     "headline": "Run your company.",
     "early_label": "Early version",
@@ -42,7 +42,7 @@
   },
   "about": {
     "powered": "Powered by EpsilonKit",
-    "powered_text": "EpsilonKit is the workspace underneath CEO by Epsilon.",
+    "powered_text": "EpsilonKit is the workspace underneath CEO.",
     "story_heading": "Our story",
     "story_text": "How Epsilon runs its own companies with AI agents: who decides, the rules, the budget and the safety checks.",
     "story_link": "Read the story"
@@ -58,7 +58,7 @@
     "inactive": "This form is not connected yet, so it can't be sent. Please email us instead."
   },
   "story": {
-    "title": "The Epsilon Unicorn Business Factory | CEO by Epsilon",
+    "title": "The Epsilon Unicorn Business Factory | CEO",
     "description": "How Epsilon runs companies with AI agents: the path from idea to release, who decides, the rules, the budget and the safety checks, with diagrams.",
     "canonical": "https://epsilonkit.co/blog/unicorn-business-factory/",
     "origin": "First published on epsilonkit.co, with small wording changes here.",
@@ -78,7 +78,7 @@
     ]
   },
   "missing": {
-    "title": "Page not found | CEO by Epsilon",
+    "title": "Page not found | CEO",
     "description": "This page does not exist.",
     "heading": "Nobody was given this page to build.",
     "text": "The address may be mistyped, or the page may have moved.",
