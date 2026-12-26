@@ -76,7 +76,9 @@ class SiteTest(unittest.TestCase):
     def test_bad_settings_fail(self):
         for env in ({"SITE_LAUNCH": "1", **ON}, {"SITE_LAUNCH": "yes"},
                     {"SITE_FORM_ENDPOINT": "http://forms.example"},
-                    {"SITE_TERMS_URL": "/terms/"}, {"SITE_PRIVACY_URL": "javascript:x"}):
+                    {"SITE_TERMS_URL": "/terms/"}, {"SITE_PRIVACY_URL": "javascript:x"},
+                    {"SITE_TERMS_URL": "/"}, {"SITE_PRIVACY_URL": "/../README.md"},
+                    {"SITE_TERMS_URL": "//example.com/terms"}, {"SITE_PRIVACY_URL": "/fonts/../../README.md"}):
             with self.assertRaises(ValueError):
                 self.make(**env)
 

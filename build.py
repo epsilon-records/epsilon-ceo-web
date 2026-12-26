@@ -37,8 +37,15 @@ def load_settings(env):
         url = settings[key] = env.get(f"SITE_{key.upper()}", settings[key])
         if url and not re.fullmatch(r"(https://[\w.-]+)?/[\w./-]*", url):
             raise ValueError(f"{key} must be an https address or a path on this site")
-        if url.startswith("/") and not (ROOT / "static" / url.strip("/")).exists():
-            raise ValueError(f"{key} points to a page that does not exist: {url}")
+        if url.startswith("/"):
+            # A path on this site must be a real file inside static: no "//host", no "..", not the folder itself.
+            static = (ROOT / "static").resolve()
+            page = (static / url.lstrip("/")).resolve()
+            if url.endswith("/"):
+                page = page / "index.html"
+            if (url.startswith("//") or ".." in url.split("/") or static not in page.parents
+                    or not page.is_file()):
+                raise ValueError(f"{key} points to a page that does not exist: {url}")
     return settings
 
 
