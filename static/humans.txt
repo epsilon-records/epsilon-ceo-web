@@ -5,9 +5,9 @@ Site: https://madebyepsilon.com/
 Contact: hello@madebyepsilon.com
 
 /* SITE */
-Name: Epsilon CEO
+Name: CEO by Epsilon
 Site: https://epsilon.ceo/
-Last update: 2026-12-25
+Last update: 2026-12-27
 Language: English
 Doctype: HTML5
 Standards: HTML5, CSS3, WCAG 2.2 AA
