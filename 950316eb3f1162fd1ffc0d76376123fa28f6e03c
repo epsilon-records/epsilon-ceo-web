@@ -1,0 +1,80 @@
+{
+  "origin": {
+    "version": 1,
+    "sessionId": "b4a8597b-0aec-46cd-80ad-b5fab46ce100",
+    "model": "claude-opus-5-6",
+    "agent": "claude-code",
+    "promptCount": 1,
+    "promptTextWithheld": true,
+    "previousSessionId": "1d054189-171c-4522-85fc-c4cf6c62e938",
+    "filesRead": [
+      "public/social.png",
+      "/home/agent/orca/workspaces/epsilon-ceo/eps1199-ceo-by-epsilon/static/og.png"
+    ],
+    "prompts": [
+      {
+        "index": 0,
+        "agent": "claude-code",
+        "model": "claude-opus-5-6"
+      }
+    ],
+    "tokensUsed": 22145,
+    "costUsd": 4.7699,
+    "durationMs": 14899820,
+    "linesAdded": 150,
+    "linesRemoved": 45,
+    "originUrl": "https://getorigin.io/sessions/b4a8597b-0aec-46cd-80ad-b5fab46ce100",
+    "timestamp": "2026-12-27T21:24:00.259Z"
+  },
+  "attribution_record": {
+    "schema_version": "1.0",
+    "revision": {
+      "vcs": "git",
+      "id": "950316eb3f1162fd1ffc0d76376123fa28f6e03c",
+      "diff_stats": {
+        "lines_added": 150,
+        "lines_removed": 45
+      }
+    },
+    "attribution_level": "commit",
+    "recorded_at": "2026-12-27T21:24:00.259Z",
+    "producer": {
+      "name": "origin-cli",
+      "version": "0.20261226.1911"
+    },
+    "contributions": [
+      {
+        "evidence": "session_capture",
+        "agent": {
+          "id": "claude-code"
+        },
+        "session": {
+          "id": "b4a8597b-0aec-46cd-80ad-b5fab46ce100",
+          "reference_uri": "https://getorigin.io/sessions/b4a8597b-0aec-46cd-80ad-b5fab46ce100",
+          "started_at": "2026-12-27T17:15:39.975Z",
+          "duration_ms": 14900284,
+          "iterations": [
+            {
+              "index": 0,
+              "reference_uri": "https://getorigin.io/sessions/b4a8597b-0aec-46cd-80ad-b5fab46ce100?prompt=0"
+            }
+          ],
+          "prompt_count": 1,
+          "usage": {
+            "tokens": {
+              "input": 44,
+              "output": 22101,
+              "cache_read": 3904002,
+              "cache_write": 226519
+            },
+            "cost": {
+              "amount": "4.7699",
+              "currency": "USD",
+              "basis": "estimated"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
