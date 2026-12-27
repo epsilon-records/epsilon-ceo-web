@@ -175,6 +175,7 @@ def page(content, settings, body, *, title, description, canonical, path, kind="
 {body}
 </main>
 <footer class="site-foot"><div class="wrap">
+<p><a href="https://epsilon.engineering/pipeline.html">Ticket to production report</a></p>
 <p>© 2026 Epsilon Records</p>
 <p><a href="mailto:{e(content['email'])}">{e(content['email'])}</a></p>
 <a class="made" href="https://madebyepsilon.com/"><img src="/mark.svg" width="24" height="24" alt="">Made by Epsilon</a>
