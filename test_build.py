@@ -86,7 +86,7 @@ class SiteTest(unittest.TestCase):
             "of agents. We set it up with you, and you pay only once it works. Cancel any month, "
             "with a full refund in the first 30 days.",
             "Ask to be a founding customer", "nothing is charged until terms are agreed",
-            "Powered by EpsilonKit", "Made by Epsilon", "arriving in January",
+            "Powered by Epsilon", "Made by Epsilon", "arriving in January",
             "Up to 5 active agents", "$149", "$399", "Over 40 active agents", "Talk to us",
         ):
             self.assertIn(text, words)
