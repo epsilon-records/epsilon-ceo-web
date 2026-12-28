@@ -1,6 +1,6 @@
 # epsilon.ceo
 
-Product site for Epsilon CEO, powered by EpsilonKit.
+Product site for CEO by Epsilon, the organizational management platform. Powered by Epsilon.
 
 Work in progress. Nothing here is published yet.
 
