@@ -2,7 +2,9 @@
 
 Product site for CEO by Epsilon, the organizational management platform. Powered by Epsilon.
 
-Work in progress. Nothing here is published yet.
+This public repository is the marketing website, not the CEO application. The existing Netlify project publishes from `epsilon-records/epsilon-ceo-web` on `main` automatically after `python3 -m unittest && python3 build.py && npm run check:seo`, using `dist` as its publish directory. Preserve the existing launch and form switches.
+
+The private application lives in `epsilon-records/epsilon-ceo`; the restored shared product monorepo is `epsilon-records/epsilon`. Do not send application or shared-monorepo changes to the website repository.
 
 ## Change the text
 
