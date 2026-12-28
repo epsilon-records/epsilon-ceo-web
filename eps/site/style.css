@@ -1,0 +1,19 @@
+/* Colours, type sizes, borders, corners, shadows and durations come only from tokens.css. */
+@font-face{font-family:'Space Grotesk';src:url(/fonts/space-grotesk-500-latin.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url(/fonts/space-grotesk-700-latin.woff2) format('woff2');font-weight:700;font-display:swap}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--weight-base) var(--step-0)/var(--leading) var(--font-body);overflow-wrap:break-word}
+main{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:var(--space-5)}
+h1,p{margin:0}
+h1{font-weight:var(--weight-heading);font-size:var(--step-5);line-height:var(--leading-tight);text-wrap:balance}
+.card{display:grid;gap:var(--space-5);justify-items:start;width:100%;max-width:28rem;padding:var(--space-6);background:var(--surface);border:var(--border-width) solid var(--line);border-radius:var(--radius);box-shadow:var(--elev-pop)}
+.mark{display:block;border:var(--border-width) solid var(--line);border-radius:var(--radius)}
+.button{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:var(--space-3) var(--space-5);background:var(--accent);color:var(--on-accent);border:var(--border-width) solid var(--accent-border);border-radius:var(--radius);box-shadow:var(--shadow);font:var(--weight-heading) var(--step-1)/var(--leading) var(--font-body);text-align:center;text-decoration:none;transition:transform var(--dur-1) var(--ease-out),box-shadow var(--dur-1) var(--ease-out)}
+.button:hover{text-decoration:underline}
+.button:active{transform:translate(var(--shadow-x),var(--shadow-y));box-shadow:none}
+.button:focus-visible{outline:var(--focus-width) solid var(--focus-color);outline-offset:var(--focus-offset)}
+.note{color:var(--muted);font-size:var(--step--1)}
+@media (max-width:24rem){.card{padding:var(--space-5)}}
+@media (prefers-reduced-motion:reduce){.button{transition:none}}
